@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estrutura do Discurso Jurídico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: #e8e4dc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      padding: 32px 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #0b1120;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    /* Header */
+    .card-header {
+      padding: 28px 28px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-header::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #7c8db5;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .title .highlight {
+      color: #818cf8;
+    }
+
+    .quote {
+      border-left: 3px solid #4f46e5;
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    .quote p {
+      font-size: 12.5px;
+      color: #8892b0;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    /* Gradient bar */
+    .gradient-bar {
+      height: 4px;
+      background: linear-gradient(to right, #6366f1, #3b82f6, #10b981, #f59e0b, #ef4444);
+      margin: 0 28px;
+      border-radius: 2px;
+    }
+
+    /* Items */
+    .items {
+      padding: 18px 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .item:last-child {
+      border-bottom: none;
+    }
+
+    .item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .item-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-purple  { background: #4f46e5; }
+    .icon-green   { background: #059669; }
+    .icon-blue    { background: #2563eb; }
+    .icon-amber   { background: #b45309; }
+    .icon-red     { background: #b91c1c; }
+
+    .item-content {}
+
+    .item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 3px;
+    }
+
+    .item-title .num {
+      color: #6366f1;
+      margin-right: 4px;
+    }
+
+    .item-desc {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #64748b;
+    }
+
+    .desc-orange { color: #d97706; }
+    .desc-red    { color: #ef4444; }
+
+    /* Footer */
+    .card-footer {
+      background: #080e1a;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #4a5568;
+      text-transform: uppercase;
+    }
+
+    .footer-btn {
+      background: #1e3a5f;
+      color: #90cdf4;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 16px;
+      letter-spacing: 0.03em;
+      cursor: default;
+    }
+
+    /* Save hint */
+    .save-hint {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      line-height: 1.7;
+    }
+
+    .save-hint strong {
+      color: #4f46e5;
+      font-weight: 700;
+    }
+
+    .save-hint span.code {
+      background: #e0ddf5;
+      color: #4f46e5;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- Header -->
+    <div class="card-header">
+      <p class="eyebrow">Oratória Jurídica · Uninassau</p>
+      <h1 class="title">Estrutura do<br><span class="highlight">discurso</span> jurídico</h1>
+      <div class="quote">
+        <p>"A palavra convence.<br>A estrutura transforma."</p>
+      </div>
+    </div>
+
+    <!-- Gradient bar -->
+    <div class="gradient-bar"></div>
+
+    <!-- Items -->
+    <div class="items">
+
+      <div class="item">
+        <div class="item-icon icon-purple">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </div>
+        <div class="item-content">
+          <p class="item-title"><span class="num">01 ·</span> Introdução</p>
+          <p class="item-desc">Apresente o tema e capture a atenção. Os primeiros 15 segundos definem tudo.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-icon icon-green">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </div>
+        <div class="item-content">
+          <p class="item-title"><span class="num">02 ·</span> Narração dos fatos</p>
+          <p class="item-desc desc-orange">Exponha os fatos com estratégia. Você escolhe o que contar e como.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-icon icon-blue">
+          <svg viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+        </div>
+        <div class="item-content">
+          <p class="item-title"><span class="num">03 ·</span> Fundamentação jurídica</p>
+          <p class="item-desc">Lei, jurisprudência e doutrina. Conecte a norma ao caso concreto.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-icon icon-amber">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="item-content">
+          <p class="item-title"><span class="num">04 ·</span> Refutação</p>
+          <p class="item-desc desc-orange">Enfrente os argumentos contrários. Refutar bem é dominar o debate.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="item-icon icon-red">
+          <svg viewBox="0 0 24 24"><polyline points="8 17 12 21 16 17"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.88 18.09A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.29"/></svg>
+        </div>
+        <div class="item-content">
+          <p class="item-title"><span class="num">05 ·</span> Conclusão</p>
+          <p class="item-desc desc-red">Feche com força. Reafirme a tese e faça o pedido com convicção.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="card-footer">
+      <span class="footer-label">1º Período · Direito</span>
+      <span class="footer-btn">Elwes</span>
+    </div>
+  </div>
+
+  <div class="save-hint">
+    <strong>Para salvar como imagem:</strong><br>
+    No celular: tire um print desta tela<br>
+    No PC: <span class="code">Ctrl+P</span> → Salvar como PDF — ou use<br>
+    botão direito → "Inspecionar" → captura de nó
+  </div>
+
+</body>
+</html>
